@@ -1,0 +1,409 @@
+:root {
+  --bg: #fafafb;
+  --panel: #ffffff;
+  --border: #ececec;
+  --border-strong: #e0e0e2;
+  --text: #1a1a1a;
+  --muted: #8a8a8e;
+  --faint: #b0b0b5;
+  --accent: #4f46e5;
+  --accent-soft: #eef0ff;
+  --green: #16a34a;
+  --green-soft: #e9f7ef;
+  --red: #e5484d;
+  --red-soft: #fceded;
+  --amber: #b45309;
+  --amber-soft: #fdf0dc;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "Consolas", "D2Coding", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 18px 60px;
+}
+
+/* ── 헤더 ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.brand .title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+.brand .title .sep {
+  color: var(--accent);
+  margin: 0 2px;
+}
+.brand .subtle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.brand .subtle b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.livepill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.livepill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.livepill.loading {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.livepill.loading .dot {
+  background: var(--amber);
+  animation: pulse 0.9s ease-in-out infinite;
+}
+.livepill.error {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.livepill.error .dot {
+  background: var(--red);
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ── 그룹 ── */
+.group {
+  margin-bottom: 24px;
+}
+.group-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.group-title::before {
+  content: "";
+  width: 3px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.group-note {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--faint);
+  margin-left: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+/* 종목 묶음 (상승/하락/거래량) */
+.movers-block {
+  margin-bottom: 18px;
+}
+.sub-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+.sub-head .tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.sub-head .tag.up {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.sub-head .tag.down {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.sub-head .tag.vol {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.card-sub {
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 6px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 10px 2px;
+}
+
+/* ── 카드 ── */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 14px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.08s;
+}
+.card:hover {
+  border-color: #d4d4f5;
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.08);
+}
+.card:active {
+  transform: translateY(1px);
+}
+.card.nodata {
+  cursor: default;
+  background: #fcfcfd;
+}
+.card.nodata:hover {
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.card-sym {
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.price {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin: 8px 0 6px;
+  line-height: 1.1;
+}
+.price .cur {
+  font-size: 11px;
+  color: var(--faint);
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+/* 등락 알약 */
+.delta-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.delta-pill .arrow {
+  margin-right: 3px;
+}
+.delta-pill.up {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.delta-pill.down {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.delta-pill.flat {
+  background: #f0f0f2;
+  color: var(--muted);
+}
+
+.spark {
+  margin-top: 10px;
+  width: 100%;
+  height: 30px;
+  display: block;
+}
+
+.nodata-msg {
+  font-size: 15px;
+  color: var(--red);
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+.nodata-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── 모달 ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 30, 0.32);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 50;
+}
+.modal {
+  width: min(820px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(20, 20, 40, 0.18);
+  padding: 20px 22px 24px;
+}
+.modal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.modal-head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+}
+.modal-head .sym {
+  color: var(--faint);
+  font-size: 12px;
+  margin-left: 8px;
+}
+.modal .close {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 5px 11px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 12px;
+}
+.modal .close:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.modal .delta-pill {
+  margin-top: 6px;
+}
+
+.ranges {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.ranges button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 6px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ranges button:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.ranges button.active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.chart-box {
+  background: #fafafb;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chart-msg {
+  color: var(--muted);
+  font-size: 13px;
+}
+.chart-msg.err {
+  color: var(--red);
+}
+
+.footnote {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.footnote code {
+  color: var(--accent);
+  font-family: var(--mono);
+}
+.footnote b {
+  color: var(--text);
+  font-weight: 600;
+}
